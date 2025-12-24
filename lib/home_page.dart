@@ -1,33 +1,24 @@
+import 'package:app1/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'login_page.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-void main() {
-  runApp(const NewApp());
-}
-
-class NewApp extends StatelessWidget {
-  const NewApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'LoginPage',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData.light(),
-      home: const HomePage(),
-    );
-  }
-}
-
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _auth = AuthService();
+  @override
   Widget build(BuildContext context) {
+    final User? user = _auth.getCurrentUser();
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          "Home Page",
+          "Home",
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.center,
           style: TextStyle(
@@ -46,16 +37,25 @@ class HomePage extends StatelessWidget {
           ),
         ),
         actions: const [
-          Icon(Icons.notifications),
-          Icon(Icons.more_vert_rounded),
+          Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Icon(Icons.search_outlined),
+          ),
+          Padding(
+            padding: EdgeInsets.all(8.0),
+            child: Icon(Icons.notifications),
+          ),
         ],
       ),
       drawer: Drawer(
         child: ListView(
           children: [
-            const UserAccountsDrawerHeader(
-              accountName: Text("Nekesh"),
-              accountEmail: Text("nekeshkoju@gmail.com"),
+            UserAccountsDrawerHeader(
+              accountName: Text(user?.email ?? "Guest"),
+              accountEmail: const Text("nekeshkoju@gmail.com"),
+              currentAccountPicture: const CircleAvatar(
+                backgroundImage: AssetImage("assets/images/770321.jpg"),
+              ),
             ),
             ListTile(
               leading: const Icon(Icons.logout),
@@ -76,59 +76,73 @@ class HomePage extends StatelessWidget {
         ),
       ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 25),
-              child: SizedBox(
-                height: 250,
-                width: 250,
-                child: Image.asset("assets/images/770321.jpg"),
-              ),
-            ),
-          ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(20),
             child: Text.rich(
+              textAlign: TextAlign.left,
               TextSpan(
                 text: "Hello",
                 style: TextStyle(
                   fontFamily: 'Times',
-                  fontSize: 15,
+                  fontSize: 25,
                   fontWeight: FontWeight.bold,
                   color: Color.fromARGB(255, 41, 41, 41),
                 ),
                 children: [
                   TextSpan(
-                    text: " nekeshkoju@gmail.com",
-                    style: TextStyle(color: Color.fromARGB(255, 14, 69, 219)),
+                    text: " Nekesh Koju",
+                    style: TextStyle(
+                      fontSize: 20,
+                      color: Color.fromARGB(255, 14, 69, 219),
+                    ),
                   ),
                 ],
               ),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 15),
-            child: SizedBox(
-              height: 55,
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  debugPrint("Sign out button pressed");
-                  Navigator.pop(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1D329D),
-                ),
-                child: const Text(
-                  "Sign Out",
-                  style: TextStyle(color: Colors.white),
+            padding: const EdgeInsets.all(20),
+            child: Card(
+              child: SizedBox(
+                width: 250,
+                height: 300,
+                child: ListView(
+                  children: const [
+                    ListTile(
+                      title: Text("List1"),
+                      trailing: Icon(Icons.check_box_outline_blank),
+                    ),
+                    ListTile(
+                      title: Text("List2"),
+                      trailing: Icon(Icons.check_box_outline_blank),
+                    ),
+                    ListTile(
+                      title: Text("List3"),
+                      trailing: Icon(Icons.check_box_outline_blank),
+                    ),
+                    ListTile(
+                      title: Text("List4"),
+                      trailing: Icon(Icons.check_box_outline_blank),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
         ],
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          debugPrint("Add Button Pressed");
+        },
+        child: Icon(Icons.add),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(20),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 }
