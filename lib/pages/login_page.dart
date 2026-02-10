@@ -1,5 +1,5 @@
-import 'package:app1/auth_service.dart';
-import 'package:app1/signup_page.dart';
+import 'package:app1/pages/auth_service.dart';
+import 'package:app1/pages/signup_page.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'home_page.dart';

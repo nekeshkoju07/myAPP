@@ -1,12 +1,16 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'login_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'pages/login_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
 
-  runApp(const NewApp());
+  runApp(
+    // This widget is required for all Riverpod providers to work
+    const ProviderScope(child: NewApp()),
+  );
 }
 
 class NewApp extends StatelessWidget {
