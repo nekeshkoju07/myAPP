@@ -3,10 +3,8 @@ import 'package:app1/provider/todolist_notifier.dart';
 import 'package:flutter/material.dart';
 import 'login_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart'; // 1. Add this
-import '../provider/todolist_provider.dart'; // 2. Import your todo class/provider
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-// Change to ConsumerStatefulWidget
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
