@@ -218,6 +218,13 @@ class _LoginPageState extends State<LoginPage> {
       Future.delayed(const Duration(milliseconds: 300), () {
         _gotoHome(context);
       });
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Please enter valid credentials"),
+          duration: Duration(milliseconds: 300),
+        ),
+      );
     }
   }
 }
